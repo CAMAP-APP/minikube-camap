@@ -90,8 +90,6 @@ camapConfig:
   hxTriggerCrons: "true"
   themeId: "default"
 
-  disableBruteForce: "true"
-
   # nodeEnv: [test|development|production]
   nodeEnv: "development"
 
