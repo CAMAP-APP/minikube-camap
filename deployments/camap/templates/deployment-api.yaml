@@ -90,9 +90,6 @@ spec:
             - name: MAPBOX_KEY
               value: {{ .Values.camapConfig.mapboxKey | quote }}
 
-            - name: DISABLE_BRUTE_FORCE
-              value: {{ .Values.camapConfig.disableBruteForce | quote }}  
-
           envFrom:
             - secretRef:
                 name: {{ .Values.runtimeSecrets.existingSecret }}
