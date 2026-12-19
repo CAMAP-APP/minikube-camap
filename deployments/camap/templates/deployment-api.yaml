@@ -84,6 +84,10 @@ spec:
             - name: HX_TRIGGER_CRONS
               value: {{ .Values.camapConfig.hxTriggerCrons | quote }}
 
+            # route de recette POST /default-orders/run : jamais en production
+            - name: DEFAULT_ORDERS_RUN_ENDPOINT
+              value: {{ .Values.camapConfig.defaultOrdersRunEndpoint | default "false" | quote }}
+
             - name: THEME_ID
               value: {{ .Values.camapConfig.themeId | quote }}
 
