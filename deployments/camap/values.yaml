@@ -88,6 +88,8 @@ camapConfig:
   camapApiUrl: "http://camap-api:3010"
 
   hxTriggerCrons: "true"
+  # route de recette des commandes par défaut (POST /default-orders/run) : jamais en production
+  defaultOrdersRunEndpoint: "true"
   themeId: "default"
 
   # nodeEnv: [test|development|production]
