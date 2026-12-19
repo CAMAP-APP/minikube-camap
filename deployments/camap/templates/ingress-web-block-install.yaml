@@ -1,4 +1,5 @@
-{{- if and .Values.ingress.enabled .Values.ingress.web.enabled .Values.ingress.web.security.blockInstall }}
+{{- $security := .Values.ingress.web.security }}
+{{- if and .Values.ingress.enabled .Values.ingress.web.enabled (or $security.blockInstall $security.blockCrons) }}
 apiVersion: v1
 kind: Service
 metadata:
@@ -10,6 +11,8 @@ spec:
   ports:
     - port: 80
       targetPort: 80
+{{- end }}
+{{- if and .Values.ingress.enabled .Values.ingress.web.enabled $security.blockInstall }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -34,6 +37,39 @@ spec:
         paths:
           - path: /install
             pathType: Exact
+            backend:
+              service:
+                name: {{ include "camap.fullname" . }}-block
+                port:
+                  number: 80
+{{- end }}
+{{- if and .Values.ingress.enabled .Values.ingress.web.enabled $security.blockCrons }}
+---
+# Crons camap-hx (/cron/minute, /cron/hour, /cron/daily) : jamais depuis l'extérieur.
+# camap-ts les appelle par le service interne (CAMAP_LOCAL_HOST), sans passer par l'ingress.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "camap.fullname" . }}-web-block-crons
+  labels:
+    {{- include "camap.labels" . | nindent 4 }}
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className | quote }}
+    nginx.ingress.kubernetes.io/ssl-redirect: {{ .Values.ingress.web.tls.enabled | toString | quote }}
+spec:
+  ingressClassName: {{ .Values.ingress.className | quote }}
+  {{- if .Values.ingress.web.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ .Values.ingress.web.host }}
+      secretName: {{ include "camap.tlsSecretNameWeb" . }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.web.host }}
+      http:
+        paths:
+          - path: /cron
+            pathType: Prefix
             backend:
               service:
                 name: {{ include "camap.fullname" . }}-block
