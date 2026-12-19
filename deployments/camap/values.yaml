@@ -167,6 +167,8 @@ ingress:
       privacy: "http://127.0.0.1/rgpd"
     security:
       blockInstall: false
+      # bloque /cron/* depuis l'extérieur (les crons sont appelés en interne par camap-ts)
+      blockCrons: true
 
 autoscaling:
   web:
