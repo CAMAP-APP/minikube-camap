@@ -103,9 +103,6 @@ camapConfig:
   debug: "1"
   cache: "0"
 
-  # Mapbox: clé publique pk.*, donc peut rester hors secret
-  mapboxKey: "pk.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-
 resources:
   api:
     requests:
