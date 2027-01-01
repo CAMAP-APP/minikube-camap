@@ -19,5 +19,4 @@
   camap_api="${CAMAP_API_URL}"
   camap_bridge_api="${CAMAP_BRIDGE_API_INTERNAL}"
 
-  mapbox_server_token="${MAPBOX_KEY}"
 />

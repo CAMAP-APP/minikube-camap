@@ -91,9 +91,6 @@ spec:
             - name: THEME_ID
               value: {{ .Values.camapConfig.themeId | quote }}
 
-            - name: MAPBOX_KEY
-              value: {{ .Values.camapConfig.mapboxKey | quote }}
-
           envFrom:
             - secretRef:
                 name: {{ .Values.runtimeSecrets.existingSecret }}
